@@ -336,7 +336,7 @@ FROM alpine:3
 
 RUN mkdir hello # buat folder hello
 
-ADD texts/*.txt hello # menambahkan semua file.txt di dalam folder texts ke dalam folder hello
+ADD texts/*.txt hello # menambahkan/extract(kalo .zip .tar) semua file.txt di dalam folder texts ke dalam folder hello
 
 CMD cat "hello/a.txt"
 ```
@@ -385,9 +385,9 @@ FROM alpine:3
 
 RUN mkdir hello
 
-COPY texts/*.txt hello
+COPY texts/*.txt hello # copy semua file di dalam folder texts ke folder hello
 
-CMD cat "hello/copy.txt"
+CMD cat "hello/copy.txt" # lihat isi file copy.txt
 ```
 
 ## Kode : Docker Build
@@ -404,7 +404,86 @@ docker container logs copy
 
 
 contoh di file :
-- [add\Dockerfile](add\Dockerfile)
+- [copy\Dockerfile](copy\Dockerfile)
 - [script.sh](script.sh)
+
+---
+
+
+# .dockerignore File
+## .dockerignore File
+
+- Saat kita melakukan ADD atau COPY dari file source, pertama Docker akan membaca file yang bernama .dockerignore
+- File .dockerignore ini seperti file .gitignore, dimana kita bisa menyebutkan file-file apa saja yang ingin kita ignore (hiraukan)
+- Artinya jika ada file yang kita sebut di dalam file .dockerignore, secara otomatis file tersebut tidak aka di ADD atau di COPY
+- File .dockerignore juga mendukung ignore folder atau menggunakan regular expression
+
+
+## Kode : .dockerignore File
+```
+# Project Structure
+
+ignore/
+├── texts
+│   ├── temp
+│   ├── a-copy-2.txt
+│   ├── a-copy-3.txt
+│   ├── a-copy-4.txt
+│   ├── a-copy.txt
+│   ├── a.txt
+│   └── copy.txt
+└── Dockerfile
+
+
+
+# bisa mention per ekstension file
+texts/*.log
+
+# bisa juga langsung 1 folder
+texts/temp
+
+```
+
+
+## Kode : Dockerfile
+```
+FROM alpine:3
+
+RUN mkdir hello
+
+COPY texts/* hello
+
+CMD ls -l hello # melihat semua file di dalam folder hello
+```
+
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/ignore ignore
+
+docker container create --name ignore rioachyar04/ignore
+# bff4fc4206e10140783787b008e7b998e0f8f016320760ecf98ff1d525891781
+docker container start ignore
+# ignore
+```
+
+
+## Kode : Docker Container Logs
+```
+docker container logs ignore
+# total 24
+# -rwxr-xr-x    1 root     root             8 Dec  8 09:15 a-copy-2.txt
+# -rwxr-xr-x    1 root     root             7 Dec  8 09:15 a-copy-3.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 09:15 a-copy-4.txt
+# -rwxr-xr-x    1 root     root             7 Dec  8 09:15 a-copy.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 09:15 a.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 10:00 copy.txt
+# tidak ada file.log karna sebelum executr Dockerfile docker membaca dulu .dockerignore
+```
+
+contoh di file :
+- [ignore\Dockerfile](ignore\Dockerfile)
+- [script.sh](script.sh)
+
 
 ---

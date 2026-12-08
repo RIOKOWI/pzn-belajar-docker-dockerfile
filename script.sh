@@ -251,7 +251,7 @@ FROM alpine:3
 
 RUN mkdir hello # buat folder hello
 
-ADD texts/*.txt hello # menambahkan semua file.txt di dalam folder texts ke dalam folder hello
+ADD texts/*.txt hello # menambahkan/extract(kalo .zip .tar) semua file.txt di dalam folder texts ke dalam folder hello
 
 CMD cat "hello/a.txt"
 
@@ -268,6 +268,14 @@ docker container logs 3d69d # lihat logs container(4 digit id container)
 
 # COPY INSTRUCTION
 
+FROM alpine:3
+
+RUN mkdir hello
+
+COPY texts/*.txt hello # copy semua file di dalam folder texts ke folder hello
+
+CMD cat "hello/copy.txt" # lihat isi file copy.txt
+
 docker build -t rioachyar04/copy copy
 
 docker container create --name copy rioachyar04/copy
@@ -276,3 +284,32 @@ docker container start copy
 # copy
 docker container logs copy
 # ngopi
+
+
+
+# .dockerignore FILE
+
+FROM alpine:3
+
+RUN mkdir hello
+
+COPY texts/* hello
+
+CMD ls -l hello # melihat semua file di dalam folder hello
+
+docker build -t rioachyar04/ignore ignore
+
+docker container create --name ignore rioachyar04/ignore
+# bff4fc4206e10140783787b008e7b998e0f8f016320760ecf98ff1d525891781
+docker container start ignore
+# ignore
+docker container logs ignore
+# total 24
+# -rwxr-xr-x    1 root     root             8 Dec  8 09:15 a-copy-2.txt
+# -rwxr-xr-x    1 root     root             7 Dec  8 09:15 a-copy-3.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 09:15 a-copy-4.txt
+# -rwxr-xr-x    1 root     root             7 Dec  8 09:15 a-copy.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 09:15 a.txt
+# -rwxr-xr-x    1 root     root             5 Dec  8 10:00 copy.txt
+# tidak ada file.log karna sebelum executr Dockerfile docker membaca dulu .dockerignore
+

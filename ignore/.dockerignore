@@ -1,0 +1,5 @@
+# bisa mention per ekstension file
+texts/*.log
+
+# bisa juga langsung 1 folder
+texts/temp
