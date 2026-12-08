@@ -313,3 +313,88 @@ docker container logs ignore
 # -rwxr-xr-x    1 root     root             5 Dec  8 10:00 copy.txt
 # tidak ada file.log karna sebelum executr Dockerfile docker membaca dulu .dockerignore
 
+
+
+# EXPOSE INSTRUCTION
+
+
+FROM golang:1.18-alpine # image golang dari alpine
+
+RUN mkdir app
+
+COPY main.go app
+
+EXPOSE 8080 # tandain web kita untuk expose port 8080
+
+CMD go run app/main.go
+
+
+docker build -t rioachyar04/expose expose
+
+docker container create --name expose -p 8080:8080 rioachyar04/expose # membuat container dengan expose port 8080:0808
+# dd66ebdb148e9edd098666cb66d180a0e104ff6ab8206929c55f8c31a7b7ea38
+docker container start expose 
+# expose
+
+
+docker image inspect rioachyar04/expose # lihat detail isi image
+# [
+#     {
+#         "Id": "sha256:1a10ea0ebe24c1fe1d47ee43b137fd7765d0bb5d8c86c3a0cc1798c8abaa1a21",
+#         "RepoTags": [
+#             "rioachyar04/expose:latest"
+#         ],
+#         "RepoDigests": [],
+#         "Comment": "buildkit.dockerfile.v0",
+#         "Created": "2026-12-08T13:23:36.966691553Z",
+        "Config": {
+            "ExposedPorts": {
+                "8080/tcp": {} # port nya 8080 sesuai dengan expose dan default tcp
+            },
+#             "Env": [
+#                 "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+#                 "GOLANG_VERSION=1.18.10",
+#                 "GOPATH=/go"
+#             ],
+#             "Cmd": [
+#                 "/bin/sh",
+#                 "-c",
+#                 "go run app/main.go"
+#             ],
+#             "WorkingDir": "/go",
+#             "ArgsEscaped": true
+#         },
+#         "Architecture": "amd64",
+#         "Os": "linux",
+#         "Size": 329708051,
+#         "GraphDriver": {
+#             "Data": {
+#                 "LowerDir": "/var/lib/docker/overlay2/pgfhrnfkcctf1u8o22uyv1mm4/diff:/var/lib/docker/overlay2/7ed8160e0ada027136fa8b0a42ac29d585a432db3df46f75abff14669a61346c/diff:/var/lib/docker/overlay2/abe3728d212741da905a01d3f922bf779b4f6dcba9385bf27404906f7a1d15c9/diff:/var/lib/docker/overlay2/1b2e30f4c8f7703345fd57533052ea6617032389677479d98b9602e23062a168/diff:/var/lib/docker/overlay2/fbb6ae5e1d9c42dd39678ee67b09784e1477b7aa6f4338d7d2a9d71ff62e51a3/diff",
+#                 "MergedDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/merged",
+#                 "UpperDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/diff",
+#                 "WorkDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/work"
+#             },
+#             "Name": "overlay2"
+#         },
+#         "RootFS": {
+#             "Type": "layers",
+#             "Layers": [
+#                 "sha256:8e012198eea15b2554b07014081c85fec4967a1b9cc4b65bd9a4bce3ae1c0c88",
+#                 "sha256:c1bfd5512d718483d16e52460f7d75a85ffc3eea48b7cdb6493fa72bd2ba1c6d",
+#                 "sha256:c23db623ee980d5bb2aff19716a3a440161f3c46fc704caef71d7dbaffbcef2c",
+#                 "sha256:4ad1c2ef216c4579aa1750dc297ac668d995ff136b233e8cc88fa8de6214d7eb",
+#                 "sha256:db0c1123d979f2f42c48656fc1339ef0f39768169c2a02f1049de4271c4d3420",
+#                 "sha256:a44e75b0c490888329064d6e0b54b1a1fe6aac077aaed567a61cd4b39ca25b61"
+#             ]
+#         },
+#         "Metadata": {
+#             "LastTagTime": "2026-12-08T13:23:37.373590063Z"
+#         }
+#     }
+# ]
+
+
+docker container ls
+# CONTAINER ID   IMAGE                COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+# 786206fdf85b   rioachyar04/expose   "/bin/sh -c 'go run …"   2 minutes ago   Up 2 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   expose
+
