@@ -99,3 +99,59 @@ PS C:\Users\owi\pzn-belajar-docker-dockerfile>
 
 contoh di file :
 - [from\Dockerfile](from\Dockerfile)
+- [script.sh](script.sh)
+
+---
+
+# Run Instruction
+## Run Instruction
+
+
+- RUN adalah sebuah instruksi untuk mengeksekusi perintah di dalam image pada saat build stage. 
+- Hasil perintah RUN akan di commit dalam perubahan image tersebut, jadi perintah RUN akan dieksekusi pada saat proses docker build saja, setelah menjadi Docker Image, perintah tersebut tidak akan dijalankan lagi. 
+- Jadi ketika kita menjalankan Docker Container dari Image tersebut, maka perintah RUN tidak akan dijalankan lagi.
+
+## Run Instruction Format
+- Perintah RUN memiliki 2 format :
+- RUN command
+- RUN [“executable”, “argument”, “...”]
+
+
+## Kode : Run Instruction
+```docker
+RUN mkdir hello # mkdir = buat folder, hello = nama folder nya
+RUN echo "hello bob" > "hello/bob.txt" # echo = print teks, > = masukan teks ke, "hello/bob.txt" = file bob.txt di dalam folder hello
+RUN cat "hello/bob.txt" # cat = lihat isi dalam file, "hello/bob.txt" = path file yang mau di lihat isinya
+```
+
+## Kode : Docker Build
+```docker
+docker build -t rioachyar04/run run # buat image baru
+# [+] Building 6.7s (9/9) FINISHED                                               docker:desktop-linux
+#  => [internal] load build definition from Dockerfile                                           0.1s
+#  => => transferring dockerfile: 134B                                                           0.0s
+#  => [internal] load metadata for docker.io/library/alpine:3                                    2.9s
+#  => [auth] library/alpine:pull token for registry-1.docker.io                                  0.0s
+#  => [internal] load .dockerignore                                                              0.1s
+#  => => transferring context: 2B                                                                0.0s
+#  => CACHED [1/4] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e3115495  0.0s
+#  => [2/4] RUN mkdir hello                                                                      0.4s
+#  => [3/4] RUN echo "hello bob" > "hello/bob.txt"                                               1.5s
+#  => [4/4] RUN cat "hello/bob.txt"                                                              0.9s
+#  => exporting to image                                                                         0.4s 
+#  => => exporting layers                                                                        0.3s
+#  => => writing image sha256:e3218338c65e643b5de407b08c64898eec46a8071efac8edbc4800e93bb84e11   0.0s
+#  => => naming to docker.io/rioachyar04/run                                                     0.0s
+
+# View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yl3ngn7cdsexvpca0nyy5s4bz
+```
+
+## Display Output
+- Secara default, di docker terbaru tidak akan menampilkan tulisan detail dari build-nya
+- Jika kita ingin menampilkan detailnya, kita bisa gunakan perintah --progress=plain
+- Selain itu juga docker build juga melakukan cache, jika kita ingin mengulangi lagi tanpa menggunakan cache, kita bisa gunakan perintah --no-cache
+
+
+
+- [run\Dockerfile](run\Dockerfile)
+- [script.sh](script.sh)
