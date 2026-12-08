@@ -84,3 +84,73 @@ docker build -t rioachyar04/run run --progress=plain --no-cache # --progress=pla
 #9 DONE 0.2s
 
 # View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/uggmbjihcahtjetv2zb4e178h
+
+
+
+# CMD INSTRCUTION
+
+FROM alpine:3 # biasa ambil image yang udah ada
+
+RUN mkdir hello # mkdir = buat folder, hello = nama folder nya
+RUN echo "hello bob" > "hello/bob.txt" # echo = print teks, > = masukan teks ke, "hello/bob.txt" = file bob.txt di dalam folder hello
+CMD cat "hello/bob.txt" # CMD = di execute ketika run container saja, cat = lihat isi dalam file, "hello/bob.txt" = path file yang mau di lihat isinya
+
+
+docker build -t rioachyar04/cmd cmd # buat image baru
+
+
+docker image inspect rioachyar04/cmd # inspect = melihat isi detail image
+# [
+#     {
+#         "Id": "sha256:649921a28d2452ac6db5a7a3e0d208c605960e980877da989f8e37c041fd6428",
+#         "RepoTags": [
+#             "rioachyar04/cmd:latest"
+#         ],
+#         "RepoDigests": [],
+#         "Comment": "buildkit.dockerfile.v0",
+#         "Created": "2026-12-08T07:37:36.668824272Z",
+#         "Config": {
+#             "Env": [
+#                 "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+#             ],
+            "Cmd": [ # di execute pada saat container di run
+                "/bin/sh",
+                "-c",
+                "cat \"hello/bob.txt\""
+            ],
+#             "WorkingDir": "/",
+#             "ArgsEscaped": true
+#         },
+#         "Architecture": "amd64",
+#         "Os": "linux",
+#         "Size": 8460347,
+#         "GraphDriver": {
+#             "Data": {
+#                 "LowerDir": "/var/lib/docker/overlay2/ulcdbnz86hsho56hjlxxthcrs/diff:/var/lib/docker/overlay2/a42ae637213d05cdfbc6d4d568a4dffbce9d7c9412bdd75e2d61f12be9dc5a3a/diff",
+#                 "MergedDir": "/var/lib/docker/overlay2/jwzb46lw2l5bmmmf6jsmtx9tz/merged",
+#                 "UpperDir": "/var/lib/docker/overlay2/jwzb46lw2l5bmmmf6jsmtx9tz/diff",
+#                 "WorkDir": "/var/lib/docker/overlay2/jwzb46lw2l5bmmmf6jsmtx9tz/work"
+#             },
+#             "Name": "overlay2"
+#         },
+#         "RootFS": {
+#             "Type": "layers",
+#             "Layers": [
+#                 "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
+#                 "sha256:f3cb3d4d46a76f777ba7a805abdfcb6c53c7126b54912859feb6deed61cacba3",
+#                 "sha256:bc4ea0c5ce1243ba5ce8f5477a526682a0dcbc3f6c633496f39a663abc65da96"
+#             ]
+#         },
+#         "Metadata": {
+#             "LastTagTime": "2026-12-08T07:50:54.253607293Z"
+#         }
+#     }
+# ]
+
+
+docker container create --name cmd rioachyar04/cmd # membuat docker container dengan nama cmd dari/menggunakan image rioachyar04/cmd
+# 9d0cd4d195c4c1bafa8ae63b6e6b92a7303b47cd4bfcec6dbac55aca9ea52079 # id container
+docker container start cmd # menjalankan container cmd
+# cmd # start langsung mati karna cuma perintah cat doang
+docker container logs cmd # melihat isi logs container cmd
+# hello bob # isi logs container cmd = output dari perintah cat

@@ -125,7 +125,7 @@ RUN cat "hello/bob.txt" # cat = lihat isi dalam file, "hello/bob.txt" = path fil
 ```
 
 ## Kode : Docker Build
-```docker
+```
 docker build -t rioachyar04/run run # buat image baru
 # [+] Building 6.7s (9/9) FINISHED                                               docker:desktop-linux
 #  => [internal] load build definition from Dockerfile                                           0.1s
@@ -152,6 +152,54 @@ docker build -t rioachyar04/run run # buat image baru
 - Selain itu juga docker build juga melakukan cache, jika kita ingin mengulangi lagi tanpa menggunakan cache, kita bisa gunakan perintah --no-cache
 
 
-
+contoh di file :
 - [run\Dockerfile](run\Dockerfile)
 - [script.sh](script.sh)
+
+---
+
+# Command Instruction
+## Command Instructio
+- CMD atau Command, merupakan instruksi yang digunakan ketika Docker Container berjalan
+- CMD tidak akan dijalankan ketika proses build, namun dijalankan ketika Docker Container berjalan
+- Dalam Dockerfile, kita tidak bisa menambah lebih dari satu instruksi CMD, jika kita tambahkan lebih dari satu instruksi CMD, maka yang akan digunakan untuk menjalankan Docker Container adalah instruksi CMD yang terakhir
+
+
+## Command Instruction Format
+- Perintah CMD memiliki beberapa format :
+- CMD command param param
+- CMD [“executable”, “param”, “param”]
+- CMD [“param”, “param”], akan menggunakan executable ENTRY POINT, yang akan dibahas di chapter terpisah
+
+
+## Kode : Command Instruction
+```
+FROM alpine:3 # biasa ambil image yang udah ada
+
+RUN mkdir hello # mkdir = buat folder, hello = nama folder nya
+RUN echo "hello bob" > "hello/bob.txt" # echo = print teks, > = masukan teks ke, "hello/bob.txt" = file bob.txt di dalam folder hello
+
+CMD cat "hello/bob.txt" # CMD = di execute ketika run container saja, cat = lihat isi dalam file, "hello/bob.txt" = path file yang mau di lihat isinya
+```
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/cmd cmd # buat image baru
+```
+
+## Kode : Docker Container
+```
+docker container create --name cmd rioachyar04/cmd # membuat docker container dengan nama cmd dari/menggunakan image rioachyar04/cmd
+# 9d0cd4d195c4c1bafa8ae63b6e6b92a7303b47cd4bfcec6dbac55aca9ea52079 # id container
+docker container start cmd # menjalankan container cmd
+# cmd # start langsung mati karna cuma perintah cat doang
+docker container logs cmd # melihat isi logs container cmd
+# hello bob # isi logs container cmd = output dari perintah cat
+```
+
+
+contoh di file :
+- [cmd\Dockerfile](cmd\Dockerfile)
+- [script.sh](script.sh)
+
+---
