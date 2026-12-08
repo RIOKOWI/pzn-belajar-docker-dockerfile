@@ -203,3 +203,110 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+
+# Label Instruction
+## Label Instruction
+- Instruksi LABEL merupakan instruksi yang digunakan untuk menambahkan metadata ke dalam Docker Image yang kita buat
+- Metadata adalah informasi tambahan, misal seperti nama aplikasi, pembuat, website, perusahaan, lisensi dan lain-lain
+- Metadata hanya berguna sebagai informasi saja, tidak akan digunakan ketika kita menjalankan Docker Container
+
+
+## Label Instruction Format
+- Berikut adalah format instruksi LABEL
+- LABEL <key>=<value>
+- LABEL <key1>=<value1> <key2>=<value2> …
+
+## Kode : LABEL Instruction
+```docker
+FROM alpine:3
+
+LABEL author="Rio Achyar" # memberi label untuk image
+LABEL instagram="@rioo.png" github="github.com/RIOKOWI" # memberi label untuk image
+
+RUN mkdir hello
+RUN echo "hello bob" > "hello/bob.txt"
+RUN cat "hello/bob.txt"
+```
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/label label # buat image baru
+# [+] Building 2.9s (9/9) FINISHED                                               docker:desktop-linux
+#  => [internal] load build definition from Dockerfile                                           0.1s
+#  => => transferring dockerfile: 222B                                                           0.0s
+#  => [internal] load metadata for docker.io/library/alpine:3                                    2.0s
+#  => [auth] library/alpine:pull token for registry-1.docker.io                                  0.0s
+#  => [internal] load .dockerignore                                                              0.2s
+#  => => transferring context: 2B                                                                0.0s
+#  => [1/4] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5  0.0s
+#  => CACHED [2/4] RUN mkdir hello                                                               0.0s
+#  => CACHED [3/4] RUN echo "hello bob" > "hello/bob.txt"                                        0.0s
+#  => CACHED [4/4] RUN cat "hello/bob.txt"                                                       0.0s
+#  => exporting to image                                                                         0.2s
+#  => => exporting layers                                                                        0.0s
+#  => => writing image sha256:0844babbf614228b4f7cc819a6402006cdbd37b61b3dc6064e6709d82c5d832c   0.0s
+#  => => naming to docker.io/rioachyar04/label                                                   0.1s
+
+# View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6l3hi8mmliuxfa1diqkzf1ncy
+```
+
+## Kode : Inspect Docker Image
+```
+docker image inspect rioachyar04/label # melihat detail isi image
+# [
+#     {
+#         "Id": "sha256:0844babbf614228b4f7cc819a6402006cdbd37b61b3dc6064e6709d82c5d832c",
+#         "RepoTags": [
+#             "rioachyar04/label:latest"
+#         ],
+#         "RepoDigests": [],
+#         "Comment": "buildkit.dockerfile.v0",
+#         "Created": "2026-12-08T07:37:36.999463576Z",
+#         "Config": {
+#             "Env": [
+#                 "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+#             ],
+#             "Cmd": [
+#                 "/bin/sh"
+#             ],
+#             "WorkingDir": "/",
+            "Labels": { # label yang kita set di docker file
+                "author": "Rio Achyar",
+                "github": "github.com/RIOKOWI",
+                "instagram": "@rioo.png"
+            }
+#         },
+#         "Architecture": "amd64",
+#         "Os": "linux",
+#         "Size": 8460347,
+#         "GraphDriver": {
+#             "Data": {
+#                 "LowerDir": "/var/lib/docker/overlay2/jwzb46lw2l5bmmmf6jsmtx9tz/diff:/var/lib/docker/overlay2/ulcdbnz86hsho56hjlxxthcrs/diff:/var/lib/docker/overlay2/a42ae637213d05cdfbc6d4d568a4dffbce9d7c9412bdd75e2d61f12be9dc5a3a/diff",
+#                 "MergedDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/merged",
+#                 "UpperDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/diff",
+#                 "WorkDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/work"
+#             },
+#             "Name": "overlay2"
+#         },
+#         "RootFS": {
+#             "Type": "layers",
+#             "Layers": [
+#                 "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
+#                 "sha256:f3cb3d4d46a76f777ba7a805abdfcb6c53c7126b54912859feb6deed61cacba3",
+#                 "sha256:bc4ea0c5ce1243ba5ce8f5477a526682a0dcbc3f6c633496f39a663abc65da96",
+#                 "sha256:8098e07c91d59c00e36c9f87582d8e5b0e71b57bad27d378161a5ccde582a719"
+#             ]
+#         },
+#         "Metadata": {
+#             "LastTagTime": "2026-12-08T09:00:38.788905577Z"
+#         }
+#     }
+# ]
+```
+
+contoh di file :
+- [label\Dockerfile](label\Dockerfile)
+- [script.sh](script.sh)
+
+---
