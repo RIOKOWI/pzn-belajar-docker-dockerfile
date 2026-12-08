@@ -263,3 +263,16 @@ docker container start 3d69d # jalanin container(4 digit id container)
 # 3d69d
 docker container logs 3d69d # lihat logs container(4 digit id container)
 # cccec
+
+
+
+# COPY INSTRUCTION
+
+docker build -t rioachyar04/copy copy
+
+docker container create --name copy rioachyar04/copy
+# f81e0a4d27e6ccdaf1ad1116db923eedc2a2175a4663421f90bae52020720189
+docker container start copy
+# copy
+docker container logs copy
+# ngopi
