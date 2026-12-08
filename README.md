@@ -47,3 +47,55 @@ INSTRUCTION arguments
 
 
 ---
+
+
+# From Instruction
+## From Instruction
+- Saat kita membuat Docker Image, biasanya perintah pertama adalah melakukan build stage dengan instruksi FROM
+- FROM digunakan untuk membuat build stage dari image yang kita tentukan
+- Biasanya, jarang sekali kita akan membuat Docker Image dari scratch (kosongan), biasanya kita akan membuat Docker Image dari Docker Image lain yang sudah ada
+- Untuk menggunakan FROM, kita bisa gunakan perintah :
+```docker
+FROM image:version
+```
+- cari docker image : [https://hub.docker.com/](https://hub.docker.com/)
+
+## Kode : FROM Instruction
+```docker
+# from = ambil dari image yang tersedia, alpine:3 = image:versi image, kalo gak disebutin version akan default nya latest
+FROM alpine:3
+```
+
+## Kode : Docker Build
+```docker
+<!-- build = download/build image dari dockerfile, -t = kasih nama tag image nya, rioachyar04/from from = usernamaDockerHub/versionImageKita executeFolder -->
+PS C:\Users\owi\pzn-belajar-docker-dockerfile> docker build -t rioachyar04/from from
+
+[+] Building 17.8s (6/6) FINISHED                                                                     docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                  0.1s
+ => => transferring dockerfile: 160B                                                                                  0.0s
+ => [internal] load metadata for docker.io/library/alpine:3                                                           6.0s
+ => [auth] library/alpine:pull token for registry-1.docker.io                                                         0.0s
+ => [internal] load .dockerignore                                                                                     0.1s
+ => => transferring context: 2B                                                                                       0.0s
+ => [1/1] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc    11.3s
+ => => resolve docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc     0.0s
+ => => sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd 611B / 611B                            0.0s
+ => => sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB                        9.3s
+ => => sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 9.22kB / 9.22kB                        0.0s
+ => => sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d 1.02kB / 1.02kB                        0.0s
+ => => extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b                             1.6s
+ => exporting to image                                                                                                0.1s
+ => => exporting layers                                                                                               0.0s
+ => => writing image sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd                          0.0s
+ => => naming to docker.io/rioachyar04/from                                                                           0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/chobnaji0ko5i1sjvhewomesn
+
+What's next:
+    View a summary of image vulnerabilities and recommendations → docker scout quickview 
+PS C:\Users\owi\pzn-belajar-docker-dockerfile> 
+```
+
+contoh di file :
+- [from\Dockerfile](from\Dockerfile)
