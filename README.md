@@ -3,7 +3,7 @@
 
 ---
 
-# Repositories in the Same Universe
+# Repositories in the Same Universe(learning curve)
 - [https://github.com/RIOKOWI/pzn-belajar-docker-dasar](https://github.com/RIOKOWI/pzn-belajar-docker-dasar)
 - [https://github.com/RIOKOWI/pzn-belajar-docker-dockerfile](https://github.com/RIOKOWI/pzn-belajar-docker-dockerfile)
 - [https://github.com/RIOKOWI/pzn-belajar-docker-compose](https://github.com/RIOKOWI/pzn-belajar-docker-compose)
@@ -624,6 +624,60 @@ docker volume ls # melihat semua isi volume
 
 contoh di file :
 - [volume\Dockerfile](volume\Dockerfile)
+- [script.sh](script.sh)
+
+---
+
+
+# Working Directory Instruction
+## Working Directory Instruction
+- WORKDIR adalah instruksi untuk menentukan direktori / folder untuk menjalankan instruksi RUN, CMD, ENTRYPOINT, COPY dan ADD
+- Jika WORKDIR tidak ada, secara otomatis direktorinya akan dibuat, dan selanjutnya setelah kita tentukan lokasi WORKDIR nya, direktori tersebut dijadikan tempat menjalankan instruksi selanjutnya
+- Jika lokasi WORKDIR adalah relative path, maka secara otomatis dia akan masuk ke direktori dari WORKDIR sebelumnya
+- WORKDIR juga bisa digunakan sebagai path untuk lokasi pertama kali ketika kita masuk ke dalam Docker Container
+
+## Working Directory Instruction Format
+- Berikut adalah format untuk instruksi WORKDIR :
+- WORKDIR /app # artinya working directory nya adalah /app
+- WORKDIR docker # sekarang working directory nya adalah /app/docker
+- WORKDIR /home/app # sekarang working directory nya adalah /home/app
+
+## Golang Web Hello World
+- [https://gist.github.com/khannedy/9262c7784a9ef65ced9dac712822a853](https://gist.github.com/khannedy/9262c7784a9ef65ced9dac712822a853)
+- Simpan dalam file main.go
+
+
+## Kode : Working Directory Instruction
+```
+FROM golang:1.18-alpine
+
+
+WORKDIR /app # buat & tandai working directory ke path /app
+COPY main.go /app # copy file ke workdir /app
+
+EXPOSE 8080
+CMD go run main.go # tidak usah pakai app/main.go lagi karena workdirnya sudah /app
+```
+## Kode : Docker Build
+```
+docker build -t rioachyar04/workdir workdir
+```
+## Kode : Docker Container
+```
+docker container create --name workdir -p 8080:8080 rioachyar04/workdir
+
+docker container start workdir
+
+docker exec -i -t workdir /bin/sh # execute container workdir dan masuk ke shell nya
+/app # pwd
+/app # berada di workdir /app
+/app # 
+
+
+```
+
+contoh di file :
+- [workdir\Dockerfile](workdir\Dockerfile)
 - [script.sh](script.sh)
 
 ---

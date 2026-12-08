@@ -608,3 +608,30 @@ docker volume ls # melihat semua isi volume
 # local     0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f
 # local     dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
 # local     stockflow_postgres_data
+
+
+
+
+# WORKING DIRECTORY INSTRUCTION
+FROM golang:1.18-alpine
+
+
+WORKDIR /app # buat & tandai working directory ke path /app
+COPY main.go /app # copy file ke workdir /app
+
+EXPOSE 8080
+CMD go run main.go # tidak usah pakai app/main.go lagi karena workdirnya sudah /app
+
+
+docker build -t rioachyar04/workdir workdir
+
+docker container create --name workdir -p 8080:8080 rioachyar04/workdir
+
+docker container start workdir
+
+docker exec -i -t workdir /bin/sh # execute container workdir dan masuk ke shell nya
+/app # pwd
+/app # berada di workdir /app
+/app # 
+
+
