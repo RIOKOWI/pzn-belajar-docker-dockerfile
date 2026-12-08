@@ -635,3 +635,35 @@ docker exec -i -t workdir /bin/sh # execute container workdir dan masuk ke shell
 /app # 
 
 
+
+
+
+# USER INSTRCUTIONS
+
+FROM golang:1.18-alpine
+
+RUN mkdir /app # buat folder /app
+
+RUN addgroup -S riogroup # buat group
+RUN adduser -S -D -h /app rio riogroup # buat user dan tambahin ke group yang sudah ada ke folder /app
+RUN chown -R rio:riogroup /app # kasih ownership folder /app ke user dan group rio:riogroup
+# default sebelum swith user = root
+USER rio # switch user dari root ke rio
+
+# now run all instructions as user rio
+COPY main.go /app
+
+EXPOSE 8080
+CMD go run /app/main.go
+
+
+docker build -t rioachyar04/user user
+
+docker container create --name user -p 8080:8080 rioachyar04/user
+
+docker container start user
+
+docker exec -it user /bin/sh # masuk ke shell container
+/go $ whoami # cek user saat ini
+rio # si rio
+/go $ 

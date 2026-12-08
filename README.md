@@ -681,3 +681,60 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+# User Instruction
+## User Instruction
+- USER adalah instruksi yang digunakan untuk mengubah user atau user group ketika Docker Image dijalankan
+- Secara default, Docker akan menggunakan user root, namun pada beberapa kasus, mungkin ada aplikasi yang tidak ingin jalan dalam user root, maka kita bisa mengubah user nya menggunakan instruksi USER
+
+
+## User Instruction Format
+- Berikut adalah format untuk instruksi USER:
+- USER <user> # mengubah user
+- USER <user>:<group> # mengubah user dan user group
+
+## Kode : User Instruction
+```
+
+FROM golang:1.18-alpine
+
+RUN mkdir /app # buat folder /app
+
+RUN addgroup -S riogroup # buat group
+RUN adduser -S -D -h /app rio riogroup # buat user dan tambahin ke group yang sudah ada ke folder /app
+RUN chown -R rio:riogroup /app # kasih ownership folder /app ke user dan group rio:riogroup
+# default sebelum swith user = root
+USER rio # switch user dari root ke rio
+
+# now run all instructions as user rio
+COPY main.go /app
+
+EXPOSE 8080
+CMD go run /app/main.go
+```
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/user user
+```
+
+## Kode : Docker Container
+```
+docker container create --name user -p 8080:8080 rioachyar04/user
+
+docker container start user
+
+docker exec -it user /bin/sh # masuk ke shell container
+/go $ whoami # cek user saat ini
+rio # si rio
+/go $ 
+```
+
+
+contoh di file :
+- [user\Dockerfile](user\Dockerfile)
+- [script.sh](script.sh)
+
+---
+
+
