@@ -241,3 +241,25 @@ docker image inspect rioachyar04/label # melihat detail isi image
 #         }
 #     }
 # ]
+
+
+
+# ADD INSTRCTION
+
+
+FROM alpine:3
+
+RUN mkdir hello # buat folder hello
+
+ADD texts/*.txt hello # menambahkan semua file.txt di dalam folder texts ke dalam folder hello
+
+CMD cat "hello/a.txt"
+
+docker build -t rioachyar04/add add # buat image add
+
+docker container create --name add rioachyar04/add # buat container dari image add
+# 3d69db46e1ac2e965ee879a43864b1852d09731ddbf476678c122b8a921e9a8f
+docker container start 3d69d # jalanin container(4 digit id container)
+# 3d69d
+docker container logs 3d69d # lihat logs container(4 digit id container)
+# cccec

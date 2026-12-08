@@ -2,6 +2,9 @@
 [https://docs.google.com/presentation/d/1bW0-88g_s54-X_rBLaZ-N2EhW3HngAZSN6UInyBlIn8/edit?slide=id.p#slide=id.p](https://docs.google.com/presentation/d/1bW0-88g_s54-X_rBLaZ-N2EhW3HngAZSN6UInyBlIn8/edit?slide=id.p#slide=id.p)
 
 
+# Repositories in the Same Universe
+- [https://github.com/RIOKOWI/pzn-belajar-docker-dasar](https://github.com/RIOKOWI/pzn-belajar-docker-dasar)
+- [https://github.com/RIOKOWI/pzn-belajar-docker-dockerfile](https://github.com/RIOKOWI/pzn-belajar-docker-dockerfile)
 
 # Pengenalan Dockerfile
 ## Pengenalan Dockerfile
@@ -308,5 +311,53 @@ docker image inspect rioachyar04/label # melihat detail isi image
 contoh di file :
 - [label\Dockerfile](label\Dockerfile)
 - [script.sh](script.sh)
+
+---
+
+# Add Instruction
+## Add Instruction
+- ADD adalah instruksi yang dapat digunakan untuk menambahkan file dari source ke dalam folder destination di Docker Image
+- Perintah ADD bisa mendeteksi apakah sebuah file source merupakan file kompres seperti tar.gz, gzip, dan lain-lain. Jika mendeteksi file source adalah berupa file kompress, maka secara otomatis file tersebut akan di extract dalam folder destination
+- Perintah ADD juga bisa mendukung banyak penambahan file sekaligus
+- Penambahan banyak file sekaligus di instruksi ADD menggunakan Pattern di Go-Lang : [https://pkg.go.dev/path/filepath#Match](https://pkg.go.dev/path/filepath#Match)
+
+
+## Add Instruction Format
+- Instruksi ADD memiliki format sebagai berikut :
+- ADD source destination
+- Contoh :
+- ADD world.txt hello # menambah file world.txt ke folder hello
+- ADD *.txt hello # menambah semua file .txt ke folder hello
+
+
+## Kode : ADD Instruction
+```docker
+FROM alpine:3
+
+RUN mkdir hello # buat folder hello
+
+ADD texts/*.txt hello # menambahkan semua file.txt di dalam folder texts ke dalam folder hello
+
+CMD cat "hello/a.txt"
+```
+
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/add add # buat image add
+
+docker container create --name add rioachyar04/add # buat container dari image add
+# 3d69db46e1ac2e965ee879a43864b1852d09731ddbf476678c122b8a921e9a8f
+docker container start 3d69d # jalanin container(4 digit id container)
+# 3d69d
+docker container logs 3d69d # lihat logs container(4 digit id container)
+# cccec
+```
+
+
+contoh di file :
+- [add\Dockerfile](add\Dockerfile)
+- [script.sh](script.sh)
+
 
 ---
