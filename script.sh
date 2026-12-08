@@ -484,3 +484,127 @@ docker container start env # start container
 
 docker container logs env # lihat logs container
 # Run app in port : 9090
+
+
+
+# VOLUME INSTRUCTION
+
+FROM golang:1.18-alpine
+
+ENV APP_PORT=8080
+ENV APP_DATA=/logs # set value untuk volume
+
+RUN mkdir app
+RUN mkdir ${APP_DATA} # membuat folder /logs
+
+COPY main.go app
+
+EXPOSE ${APP_PORT}
+VOLUME ${APP_DATA} # membuat volume /logs
+
+CMD go run app/main.go
+
+
+
+docker build -t rioachyar04/volume volume # buat image volume
+
+
+docker image inspect rioachyar04/volume
+# [
+#     {
+#         "Id": "sha256:adc5973ed4362cb0eb0c6793bed35540226210d309d6884681a6a02d02fecc95",
+#         "RepoTags": [
+#             "rioachyar04/volume:latest"
+#         ],
+#         "RepoDigests": [],
+#         "Comment": "buildkit.dockerfile.v0",
+#         "Created": "2026-12-08T20:25:32.027851208Z",
+#         "Config": {
+#             "ExposedPorts": {
+#                 "8080/tcp": {}
+#             },
+#             "Env": [
+#                 "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+#                 "GOLANG_VERSION=1.18.10",
+#                 "GOPATH=/go",
+#                 "APP_PORT=8080",
+#                 "APP_DATA=/logs"
+#             ],
+#             "Cmd": [
+#                 "/bin/sh",
+#                 "-c",
+#                 "go run app/main.go"
+#             ],
+            "Volumes": {
+                "/logs": {} # sesuai dengan env
+            },
+#             "WorkingDir": "/go",
+#             "ArgsEscaped": true
+#         },
+#         "Architecture": "amd64",
+#         "Os": "linux",
+#         "Size": 329708472,
+#         "GraphDriver": {
+#             "Data": {
+#                 "LowerDir": "/var/lib/docker/overlay2/6xnjdmdqvna0unen2p3umummd/diff:/var/lib/docker/overlay2/v7ns8i1xd26lxba5tiyqrjthk/diff:/var/lib/docker/overlay2/7ed8160e0ada027136fa8b0a42ac29d585a432db3df46f75abff14669a61346c/diff:/var/lib/docker/overlay2/abe3728d212741da905a01d3f922bf779b4f6dcba9385bf27404906f7a1d15c9/diff:/var/lib/docker/overlay2/1b2e30f4c8f7703345fd57533052ea6617032389677479d98b9602e23062a168/diff:/var/lib/docker/overlay2/fbb6ae5e1d9c42dd39678ee67b09784e1477b7aa6f4338d7d2a9d71ff62e51a3/diff",
+#                 "MergedDir": "/var/lib/docker/overlay2/fab3s2yylc0kc7okdhvysun8v/merged",
+#                 "UpperDir": "/var/lib/docker/overlay2/fab3s2yylc0kc7okdhvysun8v/diff",
+#                 "WorkDir": "/var/lib/docker/overlay2/fab3s2yylc0kc7okdhvysun8v/work"
+#             },
+#             "Name": "overlay2"
+#         },
+#         "RootFS": {
+#             "Type": "layers",
+#             "Layers": [
+#                 "sha256:8e012198eea15b2554b07014081c85fec4967a1b9cc4b65bd9a4bce3ae1c0c88",
+#                 "sha256:c1bfd5512d718483d16e52460f7d75a85ffc3eea48b7cdb6493fa72bd2ba1c6d",
+#                 "sha256:c23db623ee980d5bb2aff19716a3a440161f3c46fc704caef71d7dbaffbcef2c",
+#                 "sha256:4ad1c2ef216c4579aa1750dc297ac668d995ff136b233e8cc88fa8de6214d7eb",
+#                 "sha256:fc103cf9aa84f219191af4d63e99d0219420ffec7641f33b4b766c9cab19951f",
+#                 "sha256:6034b3e803e7a3d740268cdc27b2faabcedebf762ff33d2b22bad131f7a017be",
+#                 "sha256:126f1db3aa717fea13c2bad71bafe51a0736e226e480239150190faac77b5760"
+#             ]
+#         },
+#         "Metadata": {
+#             "LastTagTime": "2026-12-08T20:25:32.145151308Z"
+#         }
+#     }
+# ]
+
+
+
+docker container create --name volume -p 8080:8080 rioachyar04/volume
+
+docker container start volume 
+
+docker container logs volume # setelah add beberapa name di url
+# Run app in port : 8080
+# # DONE Write File : /logs/mbut.txt
+# # DONE Write File : /logs/favicon.ico.txt
+# # DONE Write File : /logs/rio.txt
+# # DONE Write File : /logs/favicon.ico.txt
+# # DONE Write File : /logs/achyar.txt
+# # DONE Write File : /logs/favicon.ico.txt
+
+
+docker container inspect volume # lihat isi detail container
+
+"Mounts": [
+    {
+        "Type": "volume",
+        "Name": "0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f", # buat backup volume
+        "Source": "/var/lib/docker/volumes/0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f/_data",
+        "Destination": "/logs",
+        "Driver": "local",
+        "Mode": "",
+        "RW": true,
+        "Propagation": ""
+    }
+],
+        
+
+docker volume ls # melihat semua isi volume
+# DRIVER    VOLUME NAME
+# local     0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f
+# local     dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
+# local     stockflow_postgres_data

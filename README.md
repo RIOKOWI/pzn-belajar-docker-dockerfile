@@ -718,3 +718,106 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+# Volume Instruction
+## Volume Instruction
+
+
+- VOLUME merupakan instruksi yang digunakan untuk membuat volume secara otomatis ketika kita membuat Docker Container
+- Semua file yang terdapat di volume secara otomatis akan otomatis di copy ke Docker Volume, walaupun kita tidak membuat Docker Volume ketika membuat Docker Container nya
+- Ini sangat cocok pada kasus ketika aplikasi kita misal menyimpan data di dalam file, sehingga data bisa secara otomatis aman berada di Docker Volume
+
+
+## Volume Instruction Format
+
+- Berikut adalah format untuk instruksi VOLUME :
+- VOLUME /lokasi/folder
+- VOLUME /lokasi/folder1 /lokasi/folder2 …
+- VOLUME [“/lokasi/folder1”, “/lokasi/folder2”, “...”]
+
+
+## Golang Web dengan Write File
+
+- [https://gist.github.com/khannedy/d788b386297caf04b39640bec43f3131](https://gist.github.com/khannedy/d788b386297caf04b39640bec43f3131)
+- Simpan dalam file main.go
+
+## Kode : Volume Instruction
+```
+FROM golang:1.18-alpine
+
+ENV APP_PORT=8080
+ENV APP_DATA=/logs # set value untuk volume
+
+RUN mkdir app
+RUN mkdir ${APP_DATA} # membuat folder /logs
+
+COPY main.go app
+
+EXPOSE ${APP_PORT}
+VOLUME ${APP_DATA} # membuat volume /logs
+
+CMD go run app/main.go
+```
+
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/volume volume # buat image volume
+```
+
+## Kode : Docker Image Inspect
+```
+docker image inspect rioachyar04/volume
+"Volumes": {
+    "/logs": {} # sesuai dengan env
+},
+```
+
+
+## Kode : Docker Container
+```
+docker container logs volume # setelah add beberapa name di url
+# Run app in port : 8080
+# # DONE Write File : /logs/mbut.txt
+# # DONE Write File : /logs/favicon.ico.txt
+# # DONE Write File : /logs/rio.txt
+# # DONE Write File : /logs/favicon.ico.txt
+# # DONE Write File : /logs/achyar.txt
+# # DONE Write File : /logs/favicon.ico.txt
+```
+
+
+## Kode : Docker Container Inspect
+```
+docker container inspect volume # lihat isi detail container
+
+"Mounts": [
+    {
+        "Type": "volume",
+        "Name": "0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f", # buat backup volume
+        "Source": "/var/lib/docker/volumes/0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f/_data",
+        "Destination": "/logs",
+        "Driver": "local",
+        "Mode": "",
+        "RW": true,
+        "Propagation": ""
+    }
+],
+```
+
+
+## Kode : Docker Volume
+```
+docker volume ls # melihat semua isi volume
+# DRIVER    VOLUME NAME
+# local     0633e42be587de5dc688e61b9ae64fa23c21fa264ad1d084cdc5ed590acb9e6f
+# local     dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
+# local     stockflow_postgres_data
+```
+
+
+contoh di file :
+- [volume\Dockerfile](volume\Dockerfile)
+- [script.sh](script.sh)
+
+---
