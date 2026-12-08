@@ -667,3 +667,40 @@ docker exec -it user /bin/sh # masuk ke shell container
 /go $ whoami # cek user saat ini
 rio # si rio
 /go $ 
+
+
+
+# ARGUMENT INSTRUCTION
+
+FROM golang:1.18-alpine
+
+ARG app=yo
+
+RUN mkdir app
+COPY main.go app
+RUN mv app/main.go app/${app}.go # pindah dari folder 1 ke 1 lalu rename sesuai value arg
+
+
+EXPOSE 8080
+ENV app=${app} # timpa value arg agar gak error saat run container
+CMD go run app/${app}.go
+
+
+docker build -t rioachyar04/arg arg --build-arg app=achyar # build image baru dengan value arg app achyar
+
+
+docker container create --name arg -p 8080:8080 rioachyar04/arg # buat container
+
+docker container start arg # start container
+
+docker exec -it arg /bin/sh # masuk shell container
+# Error response from daemon: container 724f895c1dcb4852fc029e5f71fac21b46c37f9b68653b98f74d4ecf6b676d27 is not running # error karna arg hanya di execute saat di build(run) sedangakn cmd di execute saat container di jalankan
+
+docker container logs arg                            
+# stat app/.go: no such file or directory
+
+docker exec -it arg /bin/sh # timpa pake env
+/go # ls app/
+achyar.go # seperti custom arg yang di awal build
+/go # 
+
