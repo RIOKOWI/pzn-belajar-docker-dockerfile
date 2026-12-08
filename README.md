@@ -76,32 +76,7 @@ FROM alpine:3
 ## Kode : Docker Build
 ```docker
 <!-- build = download/build image dari dockerfile, -t = kasih nama tag image nya, rioachyar04/from from = usernamaDockerHub/versionImageKita executeFolder -->
-PS C:\Users\owi\pzn-belajar-docker-dockerfile> docker build -t rioachyar04/from from
-
-[+] Building 17.8s (6/6) FINISHED                                                                     docker:desktop-linux
- => [internal] load build definition from Dockerfile                                                                  0.1s
- => => transferring dockerfile: 160B                                                                                  0.0s
- => [internal] load metadata for docker.io/library/alpine:3                                                           6.0s
- => [auth] library/alpine:pull token for registry-1.docker.io                                                         0.0s
- => [internal] load .dockerignore                                                                                     0.1s
- => => transferring context: 2B                                                                                       0.0s
- => [1/1] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc    11.3s
- => => resolve docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc     0.0s
- => => sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd 611B / 611B                            0.0s
- => => sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB                        9.3s
- => => sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 9.22kB / 9.22kB                        0.0s
- => => sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d 1.02kB / 1.02kB                        0.0s
- => => extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b                             1.6s
- => exporting to image                                                                                                0.1s
- => => exporting layers                                                                                               0.0s
- => => writing image sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd                          0.0s
- => => naming to docker.io/rioachyar04/from                                                                           0.0s
-
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/chobnaji0ko5i1sjvhewomesn
-
-What's next:
-    View a summary of image vulnerabilities and recommendations → docker scout quickview 
-PS C:\Users\owi\pzn-belajar-docker-dockerfile> 
+docker build -t rioachyar04/from from
 ```
 
 contoh di file :
@@ -134,23 +109,6 @@ RUN cat "hello/bob.txt" # cat = lihat isi dalam file, "hello/bob.txt" = path fil
 ## Kode : Docker Build
 ```
 docker build -t rioachyar04/run run # buat image baru
-# [+] Building 6.7s (9/9) FINISHED                                               docker:desktop-linux
-#  => [internal] load build definition from Dockerfile                                           0.1s
-#  => => transferring dockerfile: 134B                                                           0.0s
-#  => [internal] load metadata for docker.io/library/alpine:3                                    2.9s
-#  => [auth] library/alpine:pull token for registry-1.docker.io                                  0.0s
-#  => [internal] load .dockerignore                                                              0.1s
-#  => => transferring context: 2B                                                                0.0s
-#  => CACHED [1/4] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e3115495  0.0s
-#  => [2/4] RUN mkdir hello                                                                      0.4s
-#  => [3/4] RUN echo "hello bob" > "hello/bob.txt"                                               1.5s
-#  => [4/4] RUN cat "hello/bob.txt"                                                              0.9s
-#  => exporting to image                                                                         0.4s 
-#  => => exporting layers                                                                        0.3s
-#  => => writing image sha256:e3218338c65e643b5de407b08c64898eec46a8071efac8edbc4800e93bb84e11   0.0s
-#  => => naming to docker.io/rioachyar04/run                                                     0.0s
-
-# View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yl3ngn7cdsexvpca0nyy5s4bz
 ```
 
 ## Display Output
@@ -239,77 +197,16 @@ RUN cat "hello/bob.txt"
 ## Kode : Docker Build
 ```
 docker build -t rioachyar04/label label # buat image baru
-# [+] Building 2.9s (9/9) FINISHED                                               docker:desktop-linux
-#  => [internal] load build definition from Dockerfile                                           0.1s
-#  => => transferring dockerfile: 222B                                                           0.0s
-#  => [internal] load metadata for docker.io/library/alpine:3                                    2.0s
-#  => [auth] library/alpine:pull token for registry-1.docker.io                                  0.0s
-#  => [internal] load .dockerignore                                                              0.2s
-#  => => transferring context: 2B                                                                0.0s
-#  => [1/4] FROM docker.io/library/alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5  0.0s
-#  => CACHED [2/4] RUN mkdir hello                                                               0.0s
-#  => CACHED [3/4] RUN echo "hello bob" > "hello/bob.txt"                                        0.0s
-#  => CACHED [4/4] RUN cat "hello/bob.txt"                                                       0.0s
-#  => exporting to image                                                                         0.2s
-#  => => exporting layers                                                                        0.0s
-#  => => writing image sha256:0844babbf614228b4f7cc819a6402006cdbd37b61b3dc6064e6709d82c5d832c   0.0s
-#  => => naming to docker.io/rioachyar04/label                                                   0.1s
-
-# View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6l3hi8mmliuxfa1diqkzf1ncy
 ```
 
 ## Kode : Inspect Docker Image
 ```
 docker image inspect rioachyar04/label # melihat detail isi image
-# [
-#     {
-#         "Id": "sha256:0844babbf614228b4f7cc819a6402006cdbd37b61b3dc6064e6709d82c5d832c",
-#         "RepoTags": [
-#             "rioachyar04/label:latest"
-#         ],
-#         "RepoDigests": [],
-#         "Comment": "buildkit.dockerfile.v0",
-#         "Created": "2026-12-08T07:37:36.999463576Z",
-#         "Config": {
-#             "Env": [
-#                 "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-#             ],
-#             "Cmd": [
-#                 "/bin/sh"
-#             ],
-#             "WorkingDir": "/",
             "Labels": { # label yang kita set di docker file
                 "author": "Rio Achyar",
                 "github": "github.com/RIOKOWI",
                 "instagram": "@rioo.png"
             }
-#         },
-#         "Architecture": "amd64",
-#         "Os": "linux",
-#         "Size": 8460347,
-#         "GraphDriver": {
-#             "Data": {
-#                 "LowerDir": "/var/lib/docker/overlay2/jwzb46lw2l5bmmmf6jsmtx9tz/diff:/var/lib/docker/overlay2/ulcdbnz86hsho56hjlxxthcrs/diff:/var/lib/docker/overlay2/a42ae637213d05cdfbc6d4d568a4dffbce9d7c9412bdd75e2d61f12be9dc5a3a/diff",
-#                 "MergedDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/merged",
-#                 "UpperDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/diff",
-#                 "WorkDir": "/var/lib/docker/overlay2/qe69torhs2n0pfxt232vot94p/work"
-#             },
-#             "Name": "overlay2"
-#         },
-#         "RootFS": {
-#             "Type": "layers",
-#             "Layers": [
-#                 "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
-#                 "sha256:f3cb3d4d46a76f777ba7a805abdfcb6c53c7126b54912859feb6deed61cacba3",
-#                 "sha256:bc4ea0c5ce1243ba5ce8f5477a526682a0dcbc3f6c633496f39a663abc65da96",
-#                 "sha256:8098e07c91d59c00e36c9f87582d8e5b0e71b57bad27d378161a5ccde582a719"
-#             ]
-#         },
-#         "Metadata": {
-#             "LastTagTime": "2026-12-08T09:00:38.788905577Z"
-#         }
-#     }
-# ]
 ```
 
 contoh di file :
@@ -532,60 +429,10 @@ docker build -t rioachyar04/expose expose
 ## Kode : Docker Image Inspect
 ```
 docker image inspect rioachyar04/expose # lihat detail isi image
-# [
-#     {
-#         "Id": "sha256:1a10ea0ebe24c1fe1d47ee43b137fd7765d0bb5d8c86c3a0cc1798c8abaa1a21",
-#         "RepoTags": [
-#             "rioachyar04/expose:latest"
-#         ],
-#         "RepoDigests": [],
-#         "Comment": "buildkit.dockerfile.v0",
-#         "Created": "2026-12-08T13:23:36.966691553Z",
         "Config": {
             "ExposedPorts": {
                 "8080/tcp": {} # port nya 8080 sesuai dengan expose dan default tcp
             },
-#             "Env": [
-#                 "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-#                 "GOLANG_VERSION=1.18.10",
-#                 "GOPATH=/go"
-#             ],
-#             "Cmd": [
-#                 "/bin/sh",
-#                 "-c",
-#                 "go run app/main.go"
-#             ],
-#             "WorkingDir": "/go",
-#             "ArgsEscaped": true
-#         },
-#         "Architecture": "amd64",
-#         "Os": "linux",
-#         "Size": 329708051,
-#         "GraphDriver": {
-#             "Data": {
-#                 "LowerDir": "/var/lib/docker/overlay2/pgfhrnfkcctf1u8o22uyv1mm4/diff:/var/lib/docker/overlay2/7ed8160e0ada027136fa8b0a42ac29d585a432db3df46f75abff14669a61346c/diff:/var/lib/docker/overlay2/abe3728d212741da905a01d3f922bf779b4f6dcba9385bf27404906f7a1d15c9/diff:/var/lib/docker/overlay2/1b2e30f4c8f7703345fd57533052ea6617032389677479d98b9602e23062a168/diff:/var/lib/docker/overlay2/fbb6ae5e1d9c42dd39678ee67b09784e1477b7aa6f4338d7d2a9d71ff62e51a3/diff",
-#                 "MergedDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/merged",
-#                 "UpperDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/diff",
-#                 "WorkDir": "/var/lib/docker/overlay2/ery7fmd3x5ubdls22y15rgas9/work"
-#             },
-#             "Name": "overlay2"
-#         },
-#         "RootFS": {
-#             "Type": "layers",
-#             "Layers": [
-#                 "sha256:8e012198eea15b2554b07014081c85fec4967a1b9cc4b65bd9a4bce3ae1c0c88",
-#                 "sha256:c1bfd5512d718483d16e52460f7d75a85ffc3eea48b7cdb6493fa72bd2ba1c6d",
-#                 "sha256:c23db623ee980d5bb2aff19716a3a440161f3c46fc704caef71d7dbaffbcef2c",
-#                 "sha256:4ad1c2ef216c4579aa1750dc297ac668d995ff136b233e8cc88fa8de6214d7eb",
-#                 "sha256:db0c1123d979f2f42c48656fc1339ef0f39768169c2a02f1049de4271c4d3420",
-#                 "sha256:a44e75b0c490888329064d6e0b54b1a1fe6aac077aaed567a61cd4b39ca25b61"
-#             ]
-#         },
-#         "Metadata": {
-#             "LastTagTime": "2026-12-08T13:23:37.373590063Z"
-#         }
-#     }
-# ]
 ```
 
 ## Kode : Docker Container
@@ -644,16 +491,6 @@ docker build -t rioachyar04/env env # buat image env
 ## Kode : Inspect Docker Image
 ```
 docker image inspect rioachyar04/env # lihat detail image
-
-# [
-#     {
-#         "Id": "sha256:cc007d2a59f1ff93a3e0536b15bf8b077ead5866fd63bbcfdf33b1fbf4df9fbc",
-#         "RepoTags": [
-#             "rioachyar04/env:latest"
-#         ],
-#         "RepoDigests": [],
-#         "Comment": "buildkit.dockerfile.v0",
-#         "Created": "2026-12-08T19:46:45.75791595Z",
         "Config": {
             "ExposedPorts": { 
                 "8080/tcp": {} # sesuai default valu dari env
@@ -669,37 +506,6 @@ docker image inspect rioachyar04/env # lihat detail image
                 "-c",
                 "go run app/main.go" # perintah run file go
             ],
-#             "WorkingDir": "/go",
-#             "ArgsEscaped": true
-#         },
-#         "Architecture": "amd64",
-#         "Os": "linux",
-#         "Size": 329708136,
-#         "GraphDriver": {
-#             "Data": {
-#                 "LowerDir": "/var/lib/docker/overlay2/u8vccn5rq6hikodb1czlh7psm/diff:/var/lib/docker/overlay2/7ed8160e0ada027136fa8b0a42ac29d585a432db3df46f75abff14669a61346c/diff:/var/lib/docker/overlay2/abe3728d212741da905a01d3f922bf779b4f6dcba9385bf27404906f7a1d15c9/diff:/var/lib/docker/overlay2/1b2e30f4c8f7703345fd57533052ea6617032389677479d98b9602e23062a168/diff:/var/lib/docker/overlay2/fbb6ae5e1d9c42dd39678ee67b09784e1477b7aa6f4338d7d2a9d71ff62e51a3/diff",
-#                 "MergedDir": "/var/lib/docker/overlay2/76nhihl7luiqwzifmyn587f3z/merged",
-#                 "UpperDir": "/var/lib/docker/overlay2/76nhihl7luiqwzifmyn587f3z/diff",
-#                 "WorkDir": "/var/lib/docker/overlay2/76nhihl7luiqwzifmyn587f3z/work"
-#             },
-#             "Name": "overlay2"
-#         },
-#         "RootFS": {
-#             "Type": "layers",
-#             "Layers": [
-#                 "sha256:8e012198eea15b2554b07014081c85fec4967a1b9cc4b65bd9a4bce3ae1c0c88",
-#                 "sha256:c1bfd5512d718483d16e52460f7d75a85ffc3eea48b7cdb6493fa72bd2ba1c6d",
-#                 "sha256:c23db623ee980d5bb2aff19716a3a440161f3c46fc704caef71d7dbaffbcef2c",
-#                 "sha256:4ad1c2ef216c4579aa1750dc297ac668d995ff136b233e8cc88fa8de6214d7eb",
-#                 "sha256:71e8d087a16a1d3529a5f4434886eaf6d3c90d3c0f9e55980654ab94565c4e3b",
-#                 "sha256:df8d40b91bd133213d1b848a2304db4a7c4b81bd95e3c9a513e11e26aae38caa"
-#             ]
-#         },
-#         "Metadata": {
-#             "LastTagTime": "2026-12-08T19:46:45.919526753Z"
-#         }
-#     }
-# ]
 ```
 
 ## Kode : Docker Container
