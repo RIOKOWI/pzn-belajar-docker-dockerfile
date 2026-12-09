@@ -799,3 +799,36 @@ docker container create --name entry -p 8080:8080 rioachyar04/entry
 docker container start entry
 
 docker container logs entry
+
+
+
+# MULTI STAGE BUILDER
+
+# STAGE 1
+FROM golang:1.18-alpine as builder # harus pakai alias kalo mau di compile
+WORKDIR /app/ # buat folder absolute path
+COPY main.go . # copy file ke folder . (/app/)
+RUN go build -o /app/main /app/main.go # compile /app/main.go menjadi /app/main buat di pakai di stage berikutnya
+
+# STAGE 2
+FROM alpine:3 # image yang lebih kecil ukurannya
+WORKDIR /app/ # membuat folder absolute path
+COPY --from=builder /app/main /app/ # copy dari stage 1 (builder) /app/main (yang sudah di compile di stage 1) ke folder stage 2 (/app/)
+CMD /app/main # tinggal execute di container file compile dari stage 1 yang ada di folder stage 2
+
+
+docker build -t rioachyar04/multi multi
+
+docker container create --name multi -p 8080:8080 rioachyar04/multi
+
+docker container start multi
+
+docker exec -it multi /bin/sh
+/app # ps aux
+PID   USER     TIME  COMMAND
+    1 root      0:00 /app/main # dari stage 1 yang udah di compile ke stage 2
+   14 root      0:00 /bin/sh
+   22 root      0:00 ps aux
+/app # 
+
+

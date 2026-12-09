@@ -976,3 +976,94 @@ contoh di file :
 
 ---
 
+# Multi Stage Build
+## Masalah Dengan Image Size
+- Saat kita membuat Dockerfile dari base image yang besar, secara otomatis ukuran Image nya pun akan menjadi besar juga
+- Oleh karena itu, usahakan selalu gunakan base image yang memang kita butuhkan saja, jangan terlalu banyak menginstall fitur di Image padahal tidak kita gunakan
+
+
+
+## Kode : Image Size
+```
+docker image ls 
+                                                                                i Info →   U  In UseIMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+postgres:17                  41d7a92bda0e        471MB             0B    U   
+postgres:latest              5a77e74790db        477MB             0B        
+redis:latest                 0b4b83cd8025        140MB             0B    U   
+rioachyar04/add:latest       790d4a71b2d2       8.46MB             0B    U   
+rioachyar04/arg:latest       a4d7a17481c1        330MB             0B    U   
+rioachyar04/cmd:latest       649921a28d24       8.46MB             0B    U   
+rioachyar04/copy:latest      694cb998149d       8.46MB             0B    U   
+rioachyar04/entry:latest     02c79f48517c        330MB             0B    U   
+rioachyar04/env:latest       cc007d2a59f1        330MB             0B    U   
+rioachyar04/expose:latest    87e3276bcbfa        330MB             0B    U   
+rioachyar04/from:latest      444018b91268       8.46MB             0B        
+rioachyar04/health:latest    52ab8dfccd09        332MB             0B    U   
+rioachyar04/ignore:latest    29e6a2282539       8.46MB             0B    U   
+rioachyar04/label:latest     0844babbf614       8.46MB             0B        
+rioachyar04/run:latest       68caf65bbdf1       8.46MB             0B        
+rioachyar04/user:latest      a19eca1426bb        330MB             0B    U   
+rioachyar04/volume:latest    adc5973ed436        330MB             0B    U   
+rioachyar04/workdir:latest   53f2f5a560ef        330MB             0B    U   
+stockflow-backend:latest     b7f0179d3d13       38.4MB             0B    U   
+stockflow-frontend:latest    00404b693b00       69.4MB             0B    U   
+```
+
+
+## Contoh Solusi Dengan Image Size Besar
+- Sebelumnya kita menggunakan bahasa pemrograman Go-Lang untuk membuat web sederhana.
+- Sebenarnya, Go-Lang memiliki fitur untuk melakukan kompilasi kode program Go-Lang menjadi binary file, sehingga tidak membutuhkan Image Go-Lang lagi
+- Kita bisa melakukan proses kompilasi di laptop kita, lalu file binary nya yang kita simpan di Image, dan cukup gunakan base image Linux Alpine misal nya
+- Namun pada kasus Go-Lang, kita di rekomendasikan melakukan kompilasi file binary di sistem operasi yang sama, pada kasus ini saya menggunakan Mac, sedangkan ingin menggunakan Image Alpine, jadi tidak bisa saya lakukan
+
+
+## Multi Stage Build
+- Docker memiliki fitur Multi Stage Build, dimana dalam Dockerfile, kita bisa membuat beberapa Build Stage atau tahapan build
+- Seperti kita tahu, bahwa di awal build, biasanya kita menggunakan instruksi FROM, dan di dalam Dockerfile, kita bisa menggunakan beberapa instruksi FROM
+- Setiap Instruksi FROM, artinya itu adalah build stage
+- Hal build stage terakhir adalah build stage yang akan dijadikan sebagai Image
+- Artinya, kita bisa memanfaatkan Docker build stage ini untuk melakukan proses kompilasi kode program Go-Lang kita
+
+
+## Kode : Multi Stage Build
+```
+# STAGE 1
+FROM golang:1.18-alpine as builder # harus pakai alias kalo mau di compile
+WORKDIR /app/ # buat folder absolute path
+COPY main.go . # copy file ke folder . (/app/)
+RUN go build -o /app/main /app/main.go # compile /app/main.go menjadi /app/main buat di pakai di stage berikutnya
+
+# STAGE 2
+FROM alpine:3 # image yang lebih kecil ukurannya
+WORKDIR /app/ # membuat folder absolute path
+COPY --from=builder /app/main /app/ # copy dari stage 1 (builder) /app/main (yang sudah di compile di stage 1) ke folder stage 2 (/app/)
+CMD /app/main # tinggal execute di container file compile dari stage 1 yang ada di folder stage 2
+```
+
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/multi multi
+```
+
+## Kode : Docker Image & Container
+```
+docker container create --name multi -p 8080:8080 rioachyar04/multi
+
+docker container start multi
+
+docker exec -it multi /bin/sh
+/app # ps aux
+PID   USER     TIME  COMMAND
+    1 root      0:00 /app/main # dari stage 1 yang udah di compile ke stage 2
+   14 root      0:00 /bin/sh
+   22 root      0:00 ps aux
+/app # 
+```
+- dari 300mb++ jadi 14an mb doang
+
+contoh di file :
+- [multi\Dockerfile](multi\Dockerfile)
+- [script.sh](script.sh)
+
+---
