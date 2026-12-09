@@ -832,3 +832,19 @@ PID   USER     TIME  COMMAND
 /app # 
 
 
+
+# DOCKER HUB REGISTRY
+
+PS C:\Users\owi\pzn-belajar-docker-dockerfile> docker login -u rioachyar04
+
+Password: 
+
+Login Succeeded
+PS C:\Users\owi\pzn-belajar-docker-dockerfile> docker image push rioachyar04/multi
+Using default tag: latest
+The push refers to repository [docker.io/rioachyar04/multi]
+7634654f4809: Pushed 
+23011285834d: Pushed 
+f06a042ab2cd: Mounted from library/alpine 
+latest: digest: sha256:55bc155bcca1ee086c35ac139374aff49853715eba450c66fa7a3d667c9606cf size: 945
+PS C:\Users\owi\pzn-belajar-docker-dockerfile> 
