@@ -704,3 +704,74 @@ docker exec -it arg /bin/sh # timpa pake env
 achyar.go # seperti custom arg yang di awal build
 /go # 
 
+
+# HEALTH CHECK INSTRUCTION
+
+FROM golang:1.18-alpine
+
+RUN apk --no-cache add curl
+
+RUN mkdir app
+
+COPY main.go app
+
+HEALTHCHECK --interval=5s --start-period=5s CMD curl -f http://localhost:8080/health # mulai app 5 detik lalu hit url setiap 5 detik sekali untuk health check
+
+CMD go run app/main.go # run file.go
+
+
+docker build -t rioachyar04/health health
+
+docker container create --name health -p 8080:8080 rioachyar04/health
+
+docker container start health
+
+docker container ls # starting     
+# CONTAINER ID   IMAGE                COMMAND                  CREATED              STATUS                           PORTS                                         NAMES
+# 4ac7daca5211   rioachyar04/health   "/bin/sh -c 'go run …"   About a minute ago   Up 1 second (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   health
+docker container ls # healthy
+# CONTAINER ID   IMAGE                COMMAND                  CREATED              STATUS                   PORTS                                         NAMES
+# 4ac7daca5211   rioachyar04/health   "/bin/sh -c 'go run …"   About a minute ago   Up 7 seconds (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   health
+docker container ls # unhealthyy after > 5 counter
+# CONTAINER ID   IMAGE                COMMAND                  CREATED              STATUS                      PORTS                                         NAMES
+# 4ac7daca5211   rioachyar04/health   "/bin/sh -c 'go run …"   About a minute ago   Up 43 seconds (unhealthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   health
+
+
+docker container inspect health
+# "Health": {
+#                 "Status": "unhealthy",
+#                 "FailingStreak": 22,
+#                 "Log": [
+#                     {
+#                         "Start": "2026-12-09T00:31:17.128688555Z",
+#                         "End": "2026-12-09T00:31:17.329095199Z",
+#                         "ExitCode": 22,
+#                         "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 500\n"
+#                     },
+#                     {
+#                         "Start": "2026-12-09T00:31:22.331181863Z",
+#                         "End": "2026-12-09T00:31:22.538635413Z",
+#                         "ExitCode": 22,
+#                         "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 500\n"
+#                     },
+#                     {
+#                         "Start": "2026-12-09T00:31:27.539675917Z",
+#                         "End": "2026-12-09T00:31:27.637927846Z",
+#                         "ExitCode": 22,
+#                         "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 500\n"
+#                     },
+#                     {
+#                         "Start": "2026-12-09T00:31:32.639149597Z",
+#                         "End": "2026-12-09T00:31:32.847673358Z",
+#                         "ExitCode": 22,
+#                         "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 500\n"
+#                     },
+#                     {
+#                         "Start": "2026-12-09T00:31:37.849577928Z",
+#                         "End": "2026-12-09T00:31:37.976227565Z",
+#                         "ExitCode": 22,
+#                         "Output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 500\n"
+#                     }
+#                 ]
+#             }
+#         },
