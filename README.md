@@ -1095,3 +1095,53 @@ PS C:\Users\owi\pzn-belajar-docker-dockerfile>
 ```
 
 
+---
+
+
+# Digital Ocean Container Registry
+## Digital Ocean Container Registry
+
+
+- Digital Ocean adalah salah satu cloud provider yang populer, dan memiliki fitur Docker Registry bernama Container Registry
+- Terdapat Free Version untuk ukuran sampai 500MB yang bisa kita gunakan
+- https://www.digitalocean.com/products/container-registry 
+- Silahkan buat Container Registry terlebih dahulu
+
+## Docker Config
+- Berbeda dengan Docker Hub yang kita diperlukan melakukan login ketika ingin melakukan push ke Registry
+- Di Digital Ocean, kita akan menggunakan Docker Config untuk mengirim Image ke Digital Ocean Container Registry
+- Ini lebih mudah karena kita bisa dengan gampang push Image dari manapun selama menggunakan config file yang sama
+
+
+## Download Docker Credentia
+[https://docs.google.com/presentation/d/1bW0-88g_s54-X_rBLaZ-N2EhW3HngAZSN6UInyBlIn8/edit?slide=id.g125a9a30bb3_0_981#slide=id.g125a9a30bb3_0_981](https://docs.google.com/presentation/d/1bW0-88g_s54-X_rBLaZ-N2EhW3HngAZSN6UInyBlIn8/edit?slide=id.g125a9a30bb3_0_981#slide=id.g125a9a30bb3_0_981)
+
+
+## Konfigurasi Docker Config
+
+- Secara default, Docker akan membaca config yang terdapat di $HOME/.docker
+- Di dalamnya terdapat file config.json yang berisi konfigurasi credential yang sudah kita gunakan ketika login ke Docker Hub
+- Agar tidak mengganggu, khusus untuk Digital Ocean, kita akan buat folder terpisah, misal .docker-digital-ocean
+- Selanjunya file creadential yang sudah di download, silahkan ganti namanya menjadi config.json dan simpan di folder .docker-digital-ocean tersebut
+
+
+## Docker Push 
+- Jika kita menggunakan perintah docker push, secara default itu akan melakukan push ke Container Registry yang teregistrasi di $HOME/.docker
+- Karena kita menggunakan lokasi yang berbeda untuk Digital Ocean, jadi ketika melakukan push, kita perlu mengubah default config nya menggunaka perintah :
+
+```
+docker --config /lokasi/folder/config/ push image 
+```
+
+
+## Kode : Docker Push ke Digital Ocean
+```
+CC gw di tolak
+```
+
+## Digital Ocean Container Registry
+[]()
+
+
+
+
