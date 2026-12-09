@@ -775,3 +775,27 @@ docker container inspect health
 #                 ]
 #             }
 #         },
+
+
+
+# ENTRYPOINT INSTRUCTIONS
+
+FROM golang:1.18-alpine
+
+
+RUN mkdir /app/
+
+COPY main.go /app/
+
+EXPOSE 8080
+ENTRYPOINT [ "go", "run" ]
+CMD [ "/app/main.go" ] # setiap cmd di execute entry point juga di execute : go run /app/main.go
+
+# kayak biasalah
+docker build -t rioachyar04/entry entry
+
+docker container create --name entry -p 8080:8080 rioachyar04/entry
+
+docker container start entry
+
+docker container logs entry

@@ -928,4 +928,51 @@ contoh di file :
 
 ---
 
+# Entrypoint Instruction
+## Entrypoint Instruction
+- ENTRYPOINT adalah instruksi untuk menentukan executable file yang akan dijalankan oleh container
+- Biasanya ENTRYPOINT itu erat kaitannya dengan instruksi CMD
+- Saat kita membuat instruksi CMD tanpa executable file, secara otomatis CMD akan menggunakan ENTRYPOINT
+
+## Entrypoint Instruction Format
+- Berikut adalah format untuk instruksi ENTRYPOINT:
+- ENTRYPOINT [“executable”, “param1”, “param2”]
+- ENTRYPOINT executable param1 param2
+- Saat menggunakan CMD [“param1”, “param2”], maka param tersebut akan dikirim ke ENTRYPOINT
+
+
+## Kode : Entrypoint Instruction
+```
+FROM golang:1.18-alpine
+
+
+RUN mkdir /app/
+
+COPY main.go /app/
+
+EXPOSE 8080
+ENTRYPOINT [ "go", "run" ]
+CMD [ "/app/main.go" ] # setiap cmd di execute entry point juga di execute : go run /app/main.go
+```
+
+## Kode : Docker Build
+```
+docker build -t rioachyar04/entry entry
+```
+
+## Kode : Docker Container
+```
+docker container create --name entry -p 8080:8080 rioachyar04/entry
+
+docker container start entry
+
+docker container logs entry
+```
+
+
+contoh di file :
+- [entry\Dockerfile](entry\Dockerfile)
+- [script.sh](script.sh)
+
+---
 
